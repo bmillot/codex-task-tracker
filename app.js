@@ -1,5 +1,3 @@
-const STORAGE_KEY = "task-tracker-tasks";
-
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const list = document.querySelector("#task-list");
@@ -13,7 +11,67 @@ const cancelDeleteAllButton = document.querySelector("#cancel-delete-all");
 const confirmDeleteAllButton = document.querySelector("#confirm-delete-all");
 
 let currentFilter = "all";
-let tasks = loadTasks();
+let tasks = [];
+
+try {
+  tasks = loadTasks();
+} catch {
+  storageError.classList.remove("hidden");
+}
+
+function saveTasks() {
+  const saved = saveTasksToStorage(tasks);
+  storageError.classList.toggle("hidden", saved);
+}
+
+function saveAndRender() {
+  saveTasks();
+  renderTasks(tasks, currentFilter);
+}
+
+function toggleTask(taskId) {
+  tasks = tasks.map((task) => {
+    if (task.id !== taskId) {
+      return task;
+    }
+
+    const completed = !task.completed;
+
+    return {
+      ...task,
+      completed,
+      completedAt: completed ? createTaskTimestamp() : null,
+    };
+  });
+
+  saveAndRender();
+}
+
+function deleteTask(taskId) {
+  tasks = tasks.filter((task) => task.id !== taskId);
+  saveAndRender();
+}
+
+function openDeleteAllDialog() {
+  if (tasks.length === 0) {
+    return;
+  }
+  deleteAllDialog.showModal();
+}
+
+function closeDeleteAllDialog() {
+  deleteAllDialog.close();
+}
+
+function confirmDeleteAllTasks() {
+  tasks = [];
+  closeDeleteAllDialog();
+  saveAndRender();
+}
+
+function isValidFilter(filter) {
+  return filter === "all" || filter === "active" || filter === "completed";
+}
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -60,7 +118,7 @@ filterButtons.forEach((button) => {
     }
 
     currentFilter = nextFilter;
-    renderTasks();
+    renderTasks(tasks, currentFilter);
   });
 });
 
@@ -68,4 +126,4 @@ deleteAllButton.addEventListener("click", openDeleteAllDialog);
 cancelDeleteAllButton.addEventListener("click", closeDeleteAllDialog);
 confirmDeleteAllButton.addEventListener("click", confirmDeleteAllTasks);
 
-renderTasks();
+renderTasks(tasks, currentFilter);
