@@ -1,11 +1,11 @@
-# Instructions pour Claude
+# Instructions for Claude
 
-Projet pédagogique simple en HTML, CSS et JavaScript vanilla.
+Simple educational project in vanilla HTML, CSS, and JavaScript.
 
-Règles :
+Rules:
 
-- Ne pas ajouter de dépendance npm.
-- Créer du code lisible, simple et commenté seulement quand utile.
-- Préférer des changements petits et vérifiables.
-- Après modification, expliquer les fichiers changés.
-- Ne pas modifier de fichiers hors du projet.
+- Do not add npm dependencies.
+- Write readable, simple code and comment only when useful.
+- Prefer small, verifiable changes.
+- After making modifications, explain the changed files.
+- Do not modify files outside the project.
